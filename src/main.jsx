@@ -4,6 +4,17 @@ import './index.css'
 import App from './App.jsx'
 import router from './routes/router.jsx'
 import { RouterProvider } from 'react-router';
+
+
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+
+
+
+
+
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <RouterProvider router={router} />

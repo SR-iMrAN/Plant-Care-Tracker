@@ -1,19 +1,19 @@
-import { NavLink, useNavigate } from 'react-router';
-import { useContext, useState } from 'react';
-// import { AuthContext } from '../contexts/AuthProvider';
-import { FaLeaf, FaBars, FaTimes } from 'react-icons/fa';
+import { NavLink } from 'react-router';
+import { useState } from 'react';
+import { FaLeaf, FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
 
 const Navbar = () => {
-  // const { user, logOut } = useContext(AuthContext);
-  // const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') === 'dark');
 
-  // const handleLogout = async () => {
-  //   await logOut();
-  //   navigate('/');
-  // };
+  const handleThemeToggle = () => {
+    const newTheme = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    setIsDark(!isDark);
+  };
 
   const navClass = (isActive) =>
     `px-4 py-2 rounded-full transition-all text-black ${
@@ -24,12 +24,6 @@ const Navbar = () => {
     <>
       <NavLink to="/" className={({ isActive }) => navClass(isActive)}>Home</NavLink>
       <NavLink to="/all-plants" className={({ isActive }) => navClass(isActive)}>All Plants</NavLink>
-      {/* {user && (
-        <>
-          <NavLink to="/add-plant" className={({ isActive }) => navClass(isActive)}>Add Plant</NavLink>
-          <NavLink to="/my-plants" className={({ isActive }) => navClass(isActive)}>My Plants</NavLink>
-        </>
-      )} */}
     </>
   );
 
@@ -47,38 +41,32 @@ const Navbar = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-6">{navLinks}</div>
 
-        {/* Auth Controls */}
-        <div className="hidden md:flex items-center gap-4">
-          {/* {!user ? ( */}
-            <>
-              <NavLink to="/login" className="text-sm text-black font-semibold hover:text-green-800">Login</NavLink>
-              <NavLink to="/register" className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
-            </>
-          {/* ) : (
-            <>
-              <img
-                src={user.photoURL}
-                alt="profile"
-                className="w-9 h-9 rounded-full cursor-pointer"
-                data-tooltip-id="user-tooltip"
-                data-tooltip-content={user.displayName}
-              />
-              <Tooltip id="user-tooltip" />
-              <button
-                onClick={handleLogout}
-                className="px-3 py-1 bg-green-600 text-white rounded-full hover:bg-green-700 text-sm"
-              >
-                Log Out
-              </button>
-            </>
-          )} */}
-        </div>
+        {/* Right Controls */}
+        <div className="flex items-center gap-4">
+          {/* Theme Toggle */}
+          <label className="flex items-center cursor-pointer gap-1">
+            <FaSun className={`${!isDark ? 'text-yellow-500' : 'text-gray-400'}`} />
+            <input
+              type="checkbox"
+              className="toggle theme-controller bg-green-600"
+              onChange={handleThemeToggle}
+              checked={isDark}
+            />
+            <FaMoon className={`${isDark ? 'text-blue-400' : 'text-gray-400'}`} />
+          </label>
 
-        {/* Hamburger Icon */}
-        <div className="md:hidden">
-          <button onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-          </button>
+          {/* Auth Links */}
+          <div className="hidden md:flex items-center gap-4">
+            <NavLink to="/login" className="text-sm text-black font-semibold hover:text-green-800">Login</NavLink>
+            <NavLink to="/register" className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
+          </div>
+
+          {/* Hamburger Icon */}
+          <div className="md:hidden">
+            <button onClick={() => setMenuOpen(!menuOpen)}>
+              {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -86,25 +74,10 @@ const Navbar = () => {
       {menuOpen && (
         <div className="md:hidden bg-green-100 rounded-xl mt-2 p-4 flex flex-col items-start space-y-2">
           {navLinks}
-          {/* {!user ? ( */}
-            <>
-              <NavLink to="/login" className="text-sm text-black font-semibold hover:text-green-800">Login</NavLink>
-              <NavLink to="/register" className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
-            </>
-          {/* ) : (
-            <>
-              <div className="flex items-center gap-2">
-                <img src={user.photoURL} alt="profile" className="w-8 h-8 rounded-full" />
-                <span className="text-sm font-semibold">{user.displayName}</span>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="px-3 py-1 bg-green-600 text-white rounded-full hover:bg-green-700 text-sm"
-              >
-                Log Out
-              </button>
-            </>
-          )} */}
+          <div className="flex items-center gap-2">
+            <NavLink to="/login" className="text-sm text-black font-semibold hover:text-green-800">Login</NavLink>
+            <NavLink to="/register" className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
+          </div>
         </div>
       )}
     </div>
