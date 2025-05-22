@@ -34,7 +34,7 @@ const Navbar = () => {
   );
 
   return (
-    <div className="w-full sticky top-0 z-50 bg-amber-200 shadow-md rounded-b-full border-b-4 border-green-700 px-4 py-2">
+    <div className="w-full sticky top-0 z-50 bg-amber-100 shadow-md rounded-b-full border-b-4 border-green-700 px-4 py-2">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo */}
         <div className="flex items-center gap-2 text-green-700 text-xl font-bold">
