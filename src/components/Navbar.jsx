@@ -24,6 +24,12 @@ const Navbar = () => {
     <>
       <NavLink to="/" className={({ isActive }) => navClass(isActive)}>Home</NavLink>
       <NavLink to="/all-plants" className={({ isActive }) => navClass(isActive)}>All Plants</NavLink>
+      <NavLink to="/add-plants" className={({ isActive }) => navClass(isActive)}>Add Plant</NavLink>
+      <NavLink to="/my-plants" className={({ isActive }) => navClass(isActive)}>My Plants</NavLink>
+
+
+
+      
     </>
   );
 
@@ -31,7 +37,7 @@ const Navbar = () => {
     <div className="w-full sticky top-0 z-50 bg-amber-100 shadow-md rounded-b-full border-b-4 border-green-700 px-4 py-2">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo */}
-        <div className="flex items-center gap-2 text-green-700 text-xl font-bold">
+        <div className="flex items-center gap-2 text-green-700 text-xl  font-bold">
           <FaLeaf className="text-green-600" />
           <span className="italic tracking-wide">
             Plant <span className="font-black text-green-900">Care</span>
@@ -39,7 +45,7 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">{navLinks}</div>
+        <div className="hidden md:flex items-center gap-4">{navLinks}</div>
 
         {/* Right Controls */}
         <div className="flex items-center gap-4">
