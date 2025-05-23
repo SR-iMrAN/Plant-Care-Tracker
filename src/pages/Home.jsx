@@ -1,11 +1,139 @@
-import React from 'react';
+import { FaLeaf, FaTint, FaSun, FaBug, FaRegLightbulb } from "react-icons/fa";
+import { GiFertilizerBag, GiShinyApple, GiFlowerPot,GiStopSign,GiPlantSeed} from "react-icons/gi";
+import { PiPlantFill } from "react-icons/pi";
+import { BiLeaf } from "react-icons/bi";
+import { useEffect, useState } from "react";
 
 const Home = () => {
-    return (
-        <div>
-            
+  const [plants, setPlants] = useState([]);
+
+  useEffect(() => {
+    fetch("https://your-api-url/plants") // Replace with your real API endpoint
+      .then((res) => res.json())
+      .then((data) => setPlants(data.slice(0, 6)));
+  }, []);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4">
+
+      {/* Banner / Slider */}
+      <section className="my-10">
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="bg-green-100 p-6 rounded-xl flex items-center gap-4 shadow">
+            <FaLeaf className="text-green-600 text-3xl" />
+            <div>
+              <h2 className="text-lg font-bold">Keep Your Plants Happy</h2>
+              <p>Learn to spot the signs of overwatering and underwatering.</p>
+            </div>
+          </div>
+          <div className="bg-yellow-100 p-6 rounded-xl flex items-center gap-4 shadow">
+            <FaSun className="text-yellow-600 text-3xl" />
+            <div>
+              <h2 className="text-lg font-bold">Sunlight Matters</h2>
+              <p>Find the right amount of sunlight for each plant type.</p>
+            </div>
+          </div>
+          <div className="bg-blue-100 p-6 rounded-xl flex items-center gap-4 shadow">
+            <FaTint className="text-blue-500 text-3xl" />
+            <div>
+              <h2 className="text-lg font-bold">Water Wisely</h2>
+              <p>Maintain hydration without causing root rot.</p>
+            </div>
+          </div>
         </div>
-    );
+      </section>
+
+      {/* New Plants Section */}
+      <section className="my-10">
+        <div className="flex items-center justify-center gap-2 text-green-800 mb-6">
+          <GiPlantSeed  className="text-2xl" />
+          <h2 className="text-2xl font-bold">New Arrivals</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {plants.map((plant) => (
+            <div key={plant.id} className="border rounded-xl p-4 bg-white shadow-md">
+              <img src={plant.image} alt={plant.name} className="w-full h-48 object-cover rounded" />
+              <h3 className="text-lg font-bold mt-2">{plant.name}</h3>
+              <p className="text-sm text-gray-600">{plant.category}</p>
+              <button className="mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                View Details
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Top Plant Care Mistakes */}
+      <section className="my-10 ">
+      <div className="flex justify-center items-center my-4 gap-2">
+  <GiStopSign className="text-2xl text-red-700" />
+  <h2 className="text-2xl font-bold"> Top Plant Care Mistakes</h2>
+</div>
+
+        <ul className="grid md:grid-cols-2 gap-4 text-gray-800">
+          <li className="flex gap-3 items-start bg-red-50 p-4 rounded shadow">
+            <FaTint className="text-red-500 text-2xl" />
+            <div>
+              <h3 className="font-bold">Overwatering</h3>
+              <p>Too much water can suffocate roots and cause rot.</p>
+            </div>
+          </li>
+          <li className="flex gap-3 items-start bg-red-50 p-4 rounded shadow">
+            <GiFertilizerBag className="text-yellow-700 text-2xl" />
+            <div>
+              <h3 className="font-bold">Over-fertilizing</h3>
+              <p>Excess nutrients can burn your plants.</p>
+            </div>
+          </li>
+          <li className="flex gap-3 items-start bg-red-50 p-4 rounded shadow">
+            <FaBug className="text-green-700 text-2xl" />
+            <div>
+              <h3 className="font-bold">Ignoring Pests</h3>
+              <p>Pests can quickly destroy healthy plants if left unchecked.</p>
+            </div>
+          </li>
+          <li className="flex gap-3 items-start bg-red-50 p-4 rounded shadow">
+            <FaRegLightbulb className="text-orange-500 text-2xl" />
+            <div>
+              <h3 className="font-bold">Wrong Lighting</h3>
+              <p>Placing plants in the wrong light can hinder growth.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      {/* Beginner-Friendly Plants */}
+      <section className="my-10">
+         <div className="flex justify-center items-center my-4 gap-2">
+<PiPlantFill className="text-2xl text-green-400" />
+  <h2 className="text-2xl font-bold">Beginner-Friendly Plants</h2>
+</div>
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
+            <GiFlowerPot className="text-green-600 text-3xl" />
+            <div>
+              <h3 className="font-bold">Snake Plant</h3>
+              <p>Thrives on neglect and purifies air.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
+            <BiLeaf className="text-green-500 text-3xl" />
+            <div>
+              <h3 className="font-bold">Pothos</h3>
+              <p>Grows quickly and adapts to low light.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
+            <GiShinyApple className="text-lime-600 text-3xl" />
+            <div>
+              <h3 className="font-bold">Spider Plant</h3>
+              <p>Easy to grow with attractive leaves.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default Home;
