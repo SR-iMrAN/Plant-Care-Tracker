@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 import { useState } from 'react';
 import { FaLeaf, FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
+import { GiZigzagLeaf,GiBurningTree  } from 'react-icons/gi';
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
 
@@ -38,7 +39,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo */}
         <div className="flex items-center gap-2 text-green-700 text-xl  font-bold">
-          <FaLeaf className="text-green-600" />
+          <GiZigzagLeaf className="text-green-600" />
           <span className="italic tracking-wide">
             Plant <span className="font-black text-green-900">Care</span>
           </span>

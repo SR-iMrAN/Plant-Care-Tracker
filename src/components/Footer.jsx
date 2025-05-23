@@ -18,7 +18,7 @@ const Footer = () => {
 
   return (
     <footer className="w-full border-t-4  border-green-700 bg-amber-100 py-6 mt-10 rounded-t-full shadow-inner">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl pt-10 mx-auto px-4">
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left items-start">
           {/* Logo */}

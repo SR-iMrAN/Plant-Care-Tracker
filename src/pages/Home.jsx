@@ -1,8 +1,12 @@
 import { FaLeaf, FaTint, FaSun, FaBug, FaRegLightbulb } from "react-icons/fa";
-import { GiFertilizerBag, GiShinyApple, GiFlowerPot,GiStopSign,GiPlantSeed} from "react-icons/gi";
+import { GiFertilizerBag, GiShinyApple, GiFlowerPot,GiStopSign,GiPlantSeed,GiBurningTree,GiLightningTree  } from "react-icons/gi";
 import { PiPlantFill } from "react-icons/pi";
 import { BiLeaf } from "react-icons/bi";
 import { useEffect, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
+import { Pagination, Autoplay } from "swiper/modules";
 
 const Home = () => {
   const [plants, setPlants] = useState([]);
@@ -17,31 +21,43 @@ const Home = () => {
     <div className="max-w-7xl mx-auto px-4">
 
       {/* Banner / Slider */}
-      <section className="my-10">
-        <div className="grid md:grid-cols-3 gap-4">
-          <div className="bg-green-100 p-6 rounded-xl flex items-center gap-4 shadow">
-            <FaLeaf className="text-green-600 text-3xl" />
-            <div>
-              <h2 className="text-lg font-bold">Keep Your Plants Happy</h2>
-              <p>Learn to spot the signs of overwatering and underwatering.</p>
-            </div>
-          </div>
-          <div className="bg-yellow-100 p-6 rounded-xl flex items-center gap-4 shadow">
-            <FaSun className="text-yellow-600 text-3xl" />
-            <div>
-              <h2 className="text-lg font-bold">Sunlight Matters</h2>
-              <p>Find the right amount of sunlight for each plant type.</p>
-            </div>
-          </div>
-          <div className="bg-blue-100 p-6 rounded-xl flex items-center gap-4 shadow">
-            <FaTint className="text-blue-500 text-3xl" />
-            <div>
-              <h2 className="text-lg font-bold">Water Wisely</h2>
-              <p>Maintain hydration without causing root rot.</p>
-            </div>
-          </div>
+      <section className="my-10 ">
+  <Swiper
+    spaceBetween={30}
+    pagination={{ clickable: true }}
+    autoplay={{ delay: 3000, disableOnInteraction: false }}
+    modules={[Pagination, Autoplay]}
+    className="rounded-xl shadow"
+  >
+    <SwiperSlide>
+      <div className="bg-green-100 p-6 rounded-xl flex flex-col items-center text-center gap-4">
+        <FaLeaf className="text-green-600 text-3xl" />
+        <div>
+          <h2 className="text-lg font-bold">Keep Your Plants Happy</h2>
+          <p>Learn to spot the signs of overwatering and underwatering.</p>
         </div>
-      </section>
+      </div>
+    </SwiperSlide>
+    <SwiperSlide>
+      <div className="bg-yellow-100 p-6 rounded-xl flex flex-col items-center text-center  gap-4">
+        <FaSun className="text-yellow-600 text-3xl" />
+        <div>
+          <h2 className="text-lg font-bold">Sunlight Matters</h2>
+          <p>Find the right amount of sunlight for each plant type.</p>
+        </div>
+      </div>
+    </SwiperSlide>
+    <SwiperSlide>
+      <div className="bg-blue-100 p-6 rounded-xl flex flex-col items-center text-center  gap-4">
+        <FaTint className="text-blue-500 text-3xl" />
+        <div>
+          <h2 className="text-lg font-bold">Water Wisely</h2>
+          <p>Maintain hydration without causing root rot.</p>
+        </div>
+      </div>
+    </SwiperSlide>
+  </Swiper>
+</section>
 
       {/* New Plants Section */}
       <section className="my-10">
@@ -117,14 +133,14 @@ const Home = () => {
             </div>
           </div>
           <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
-            <BiLeaf className="text-green-500 text-3xl" />
+            <GiBurningTree  className="text-green-500 text-3xl" />
             <div>
               <h3 className="font-bold">Pothos</h3>
               <p>Grows quickly and adapts to low light.</p>
             </div>
           </div>
           <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
-            <GiShinyApple className="text-lime-600 text-3xl" />
+            <GiLightningTree  className="text-lime-600 text-3xl" />
             <div>
               <h3 className="font-bold">Spider Plant</h3>
               <p>Easy to grow with attractive leaves.</p>
