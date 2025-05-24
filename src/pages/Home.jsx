@@ -30,17 +30,17 @@ const Home = () => {
     className="rounded-xl shadow"
   >
     <SwiperSlide>
-      <div className="bg-green-100 p-6 rounded-xl flex flex-col items-center text-center gap-4">
+      <div className="bg-green-300 text-base-content p-6 rounded-xl flex flex-col items-center text-center gap-4">
         <FaLeaf className="text-green-600 text-3xl" />
         <div>
-          <h2 className="text-lg font-bold">Keep Your Plants Happy</h2>
+          <h2 className="text-lg text-base-content font-bold">Keep Your Plants Happy</h2>
           <p>Learn to spot the signs of overwatering and underwatering.</p>
         </div>
       </div>
     </SwiperSlide>
     <SwiperSlide>
-      <div className="bg-yellow-100 p-6 rounded-xl flex flex-col items-center text-center  gap-4">
-        <FaSun className="text-yellow-600 text-3xl" />
+      <div className="bg-yellow-500 text-base-content p-6 rounded-xl flex flex-col items-center text-center  gap-4">
+        <FaSun className="text-yellow-600 stroke-lime-200 text-3xl" />
         <div>
           <h2 className="text-lg font-bold">Sunlight Matters</h2>
           <p>Find the right amount of sunlight for each plant type.</p>
@@ -48,7 +48,7 @@ const Home = () => {
       </div>
     </SwiperSlide>
     <SwiperSlide>
-      <div className="bg-blue-100 p-6 rounded-xl flex flex-col items-center text-center  gap-4">
+      <div className="bg-blue-300 p-6 rounded-xl flex flex-col items-center text-center  gap-4">
         <FaTint className="text-blue-500 text-3xl" />
         <div>
           <h2 className="text-lg font-bold">Water Wisely</h2>
@@ -125,21 +125,21 @@ const Home = () => {
   <h2 className="text-2xl font-bold">Beginner-Friendly Plants</h2>
 </div>
         <div className="grid md:grid-cols-3 gap-6">
-          <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
+          <div className="flex items-center gap-4 p-4 bg-green-300 rounded shadow">
             <GiFlowerPot className="text-green-600 text-3xl" />
             <div>
               <h3 className="font-bold">Snake Plant</h3>
               <p>Thrives on neglect and purifies air.</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
+          <div className="flex items-center gap-4 p-4 bg-green-300 rounded shadow">
             <GiBurningTree  className="text-green-500 text-3xl" />
             <div>
               <h3 className="font-bold">Pothos</h3>
               <p>Grows quickly and adapts to low light.</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 p-4 bg-green-50 rounded shadow">
+          <div className="flex items-center gap-4 p-4 bg-green-300 rounded shadow">
             <GiLightningTree  className="text-lime-600 text-3xl" />
             <div>
               <h3 className="font-bold">Spider Plant</h3>
