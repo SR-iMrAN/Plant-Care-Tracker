@@ -1,11 +1,13 @@
+
+
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom'; // fixed incorrect 'react-router' import
 import { MdOutlineVisibility } from 'react-icons/md';
 import { PiPlantThin } from 'react-icons/pi';
-import { FaLeaf, FaTint, FaSeedling } from 'react-icons/fa';
-import { IoIosImages } from "react-icons/io";
-import { TbCategory2 } from "react-icons/tb";
-
+import { FaLeaf, FaTint, FaSeedling, FaRegCalendarCheck } from 'react-icons/fa';
+import { IoIosImages } from 'react-icons/io';
+import { TbCategory2 } from 'react-icons/tb';
+import { format } from 'date-fns'; 
 
 const AllPlants = () => {
   const [plants, setPlants] = useState([]);
@@ -35,10 +37,12 @@ const AllPlants = () => {
           <table className="table w-full text-base-content">
             <thead>
               <tr className="text-left text-base font-semibold border-b">
-                <th><IoIosImages  className="inline mr-1" /> Image</th>
+                <th><IoIosImages className="inline mr-1" /> Image</th>
                 <th><FaLeaf className="inline mr-1" /> Name</th>
-                <th><TbCategory2  className="inline mr-1" /> Category</th>
+                <th><TbCategory2 className="inline mr-1" /> Category</th>
                 <th><FaTint className="inline mr-1" /> Watering</th>
+                <th><FaRegCalendarCheck className="inline mr-1" /> Last Watered</th>
+                <th><FaRegCalendarCheck className="inline mr-1" /> Next Watering</th>
                 <th><MdOutlineVisibility className="inline mr-1" /> Action</th>
               </tr>
             </thead>
@@ -59,6 +63,12 @@ const AllPlants = () => {
                   <td className="py-2">{plant.category}</td>
                   <td className="py-2">{plant.wateringFrequency}</td>
                   <td className="py-2">
+                    {plant.lastWateredDate ? format(new Date(plant.lastWateredDate), 'MMM d, yyyy') : 'N/A'}
+                  </td>
+                  <td className="py-2">
+                    {plant.nextWateringDate ? format(new Date(plant.nextWateringDate), 'MMM d, yyyy') : 'N/A'}
+                  </td>
+                  <td className="py-2">
                     <Link to={`/plants/${plant._id}`}>
                       <button className="btn btn-sm btn-outline btn-success flex items-center gap-1">
                         <MdOutlineVisibility className="text-lg" /> View
@@ -72,7 +82,7 @@ const AllPlants = () => {
         </div>
 
         {/* Card layout for small devices */}
-        <div className="md:hidden grid grid-cols-1 gap-4">
+        <div className="md:hidden grid grid-cols-1 gap-4 mt-6">
           {plants.map((plant) => (
             <div
               key={plant._id}
@@ -92,6 +102,14 @@ const AllPlants = () => {
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-300">
                   <FaTint className="inline mr-1" /> {plant.wateringFrequency}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <FaRegCalendarCheck className="inline mr-1 text-purple-500" /> Last:{" "}
+                  {plant.lastWateredDate ? format(new Date(plant.lastWateredDate), 'MMM d') : 'N/A'}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <FaRegCalendarCheck className="inline mr-1 text-pink-500" /> Next:{" "}
+                  {plant.nextWateringDate ? format(new Date(plant.nextWateringDate), 'MMM d') : 'N/A'}
                 </p>
               </div>
               <Link to={`/plants/${plant._id}`}>
