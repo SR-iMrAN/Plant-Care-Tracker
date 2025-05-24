@@ -14,7 +14,7 @@ const AddPlant = () => {
     console.log(newPlant);
 
     // Send to backend
-    fetch('http://localhost:3000/plants', {
+    fetch('http://localhost:3001/plants', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -23,12 +23,12 @@ const AddPlant = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log(data);
+        // console.log(data);
         toast.success('Plant added successfully!');
         form.reset();
       })
       .catch((err) => {
-        console.error(err);
+        // console.error(err);
         toast.error('Something went wrong!');
       });
   };
