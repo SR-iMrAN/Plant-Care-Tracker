@@ -35,9 +35,9 @@ const AddPlant = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10">
-      <div className="relative w-full max-w-5xl rounded-xl shadow-lg overflow-hidden">
+      <div className="relative w-full max-w-5xl rounded-xl shadow-lg   overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-10"
+          className="absolute inset-0 bg-cover bg-center blur-2xl opacity-10"
           style={{
             backgroundImage: "url('https://i.ibb.co/7ddpmymj/Flux-Dev-A-black-silhouette-of-a-tree-bending-in-the-wind-with-1.jpg')",
           }}

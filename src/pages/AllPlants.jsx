@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MdOutlineVisibility } from 'react-icons/md';
 import { PiPlantThin } from 'react-icons/pi';
-import { FaLeaf } from 'react-icons/fa';
+import { FaLeaf, FaTint, FaSeedling } from 'react-icons/fa';
 
 const AllPlants = () => {
   const [plants, setPlants] = useState([]);
@@ -16,54 +16,90 @@ const AllPlants = () => {
 
   return (
     <div
-      className="min-h-screen px-4 py-10 bg-fixed text-base-content bg-center bg-no-repeat bg-cover "
+      className="min-h-screen px-4 py-10 bg-fixed text-base-content bg-center bg-no-repeat bg-cover"
       style={{
         backgroundImage: `url('https://i.ibb.co/XfrrLCh5/Flux-Dev-Minimalist-pencil-sketch-of-a-garden-with-trees-plant-2.jpg')`,
       }}
     >
-      <div className="bg-white dark:bg-base-200 bg-opacity-80 dark:bg-opacity-90 shadow-xl rounded-xl p-6 overflow-x-auto backdrop-blur-md">
-        <h2 className="text-3xl font-bold text-center mb-6 text-green-700 dark:text-green-300 flex items-center justify-center gap-2">
+      <div className="bg-white dark:bg-base-200 bg-opacity-80 dark:bg-opacity-90 shadow-xl rounded-xl p-6 backdrop-blur-lg">
+        <h2 className="text-3xl font-bold text-center mb-8 text-green-700 dark:text-green-300 flex items-center justify-center gap-2">
           <PiPlantThin className="text-4xl" />
-          All Plants
+          All Plants <FaSeedling className="text-xl" />
         </h2>
 
-        <table className="table w-full text-base-content">
-          <thead>
-            <tr className="text-left text-base font-semibold border-b">
-              <th><FaLeaf className="inline mr-1" /> Image</th>
-              <th><FaLeaf className="inline mr-1" /> Name</th>
-              <th><FaLeaf className="inline mr-1" /> Category</th>
-              <th><FaLeaf className="inline mr-1" /> Watering</th>
-              <th><FaLeaf className="inline mr-1" /> Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {plants.map((plant) => (
-              <tr
-                key={plant._id}
-                className="hover:bg-base-100 dark:hover:bg-base-300 transition"
-              >
-                <td className="py-2">
-                  <img
-                    src={plant.imageUrl}
-                    alt={plant.plantName}
-                    className="w-16 h-16 object-cover rounded shadow"
-                  />
-                </td>
-                <td className="py-2 font-medium">{plant.plantName}</td>
-                <td className="py-2">{plant.category}</td>
-                <td className="py-2">{plant.wateringFrequency}</td>
-                <td className="py-2">
-                  <Link to={`/plants/${plant._id}`}>
-                    <button className="btn btn-sm btn-outline btn-success flex items-center gap-1">
-                      <MdOutlineVisibility className="text-lg" /> View
-                    </button>
-                  </Link>
-                </td>
+        {/* Table layout for md and up */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="table w-full text-base-content">
+            <thead>
+              <tr className="text-left text-base font-semibold border-b">
+                <th><FaLeaf className="inline mr-1" /> Image</th>
+                <th><FaLeaf className="inline mr-1" /> Name</th>
+                <th><FaLeaf className="inline mr-1" /> Category</th>
+                <th><FaTint className="inline mr-1" /> Watering</th>
+                <th><MdOutlineVisibility className="inline mr-1" /> Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {plants.map((plant) => (
+                <tr
+                  key={plant._id}
+                  className="hover:bg-base-100 dark:hover:bg-base-300 transition"
+                >
+                  <td className="py-2">
+                    <img
+                      src={plant.imageUrl}
+                      alt={plant.plantName}
+                      className="w-16 h-16 object-cover rounded shadow"
+                    />
+                  </td>
+                  <td className="py-2 font-medium">{plant.plantName}</td>
+                  <td className="py-2">{plant.category}</td>
+                  <td className="py-2">{plant.wateringFrequency}</td>
+                  <td className="py-2">
+                    <Link to={`/plants/${plant._id}`}>
+                      <button className="btn btn-sm btn-outline btn-success flex items-center gap-1">
+                        <MdOutlineVisibility className="text-lg" /> View
+                      </button>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Card layout for small devices */}
+        <div className="md:hidden grid grid-cols-1 gap-4">
+          {plants.map((plant) => (
+            <div
+              key={plant._id}
+              className="bg-white dark:bg-base-100 rounded-lg shadow-md p-4 flex flex-col sm:flex-row gap-4"
+            >
+              <img
+                src={plant.imageUrl}
+                alt={plant.plantName}
+                className="w-full sm:w-24 h-24 object-cover rounded"
+              />
+              <div className="flex-1">
+                <h3 className="text-lg font-bold flex items-center gap-2 text-green-700 dark:text-green-300">
+                  <FaLeaf /> {plant.plantName}
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <FaSeedling className="inline mr-1" /> {plant.category}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <FaTint className="inline mr-1" /> {plant.wateringFrequency}
+                </p>
+              </div>
+              <Link to={`/plants/${plant._id}`}>
+                <button className="btn btn-sm btn-success mt-2 sm:mt-auto self-start sm:self-center">
+                  <MdOutlineVisibility className="text-lg mr-1" />
+                  View
+                </button>
+              </Link>
+            </div>
+          ))}
+        </div>
 
         {plants.length === 0 && (
           <div className="text-center mt-6 text-gray-500 dark:text-gray-400">
