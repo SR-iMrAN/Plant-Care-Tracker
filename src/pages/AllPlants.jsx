@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { MdOutlineVisibility } from 'react-icons/md';
 import { PiPlantThin } from 'react-icons/pi';
 import { FaLeaf, FaTint, FaSeedling } from 'react-icons/fa';
+import { IoIosImages } from "react-icons/io";
+import { TbCategory2 } from "react-icons/tb";
+
 
 const AllPlants = () => {
   const [plants, setPlants] = useState([]);
@@ -32,9 +35,9 @@ const AllPlants = () => {
           <table className="table w-full text-base-content">
             <thead>
               <tr className="text-left text-base font-semibold border-b">
-                <th><FaLeaf className="inline mr-1" /> Image</th>
+                <th><IoIosImages  className="inline mr-1" /> Image</th>
                 <th><FaLeaf className="inline mr-1" /> Name</th>
-                <th><FaLeaf className="inline mr-1" /> Category</th>
+                <th><TbCategory2  className="inline mr-1" /> Category</th>
                 <th><FaTint className="inline mr-1" /> Watering</th>
                 <th><MdOutlineVisibility className="inline mr-1" /> Action</th>
               </tr>
