@@ -14,7 +14,7 @@ const AddPlant = () => {
     console.log(newPlant);
 
     // Send to backend
-    fetch('http://localhost:3001/plants', {
+    fetch('http://localhost:3002/plants', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

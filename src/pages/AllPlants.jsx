@@ -11,7 +11,7 @@ const AllPlants = () => {
   const [plants, setPlants] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3001/plants')
+    fetch('http://localhost:3002/plants')
       .then(res => res.json())
       .then(data => setPlants(data))
       .catch(err => console.error('Error fetching plants:', err));

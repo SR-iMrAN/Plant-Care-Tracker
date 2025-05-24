@@ -15,6 +15,7 @@ import AddPlant from './../pages/AddPlant';
 import MyPlants from './../pages/MyPlants';
 import Terms from './../pages/Terms';
 import Privacy from './../pages/Privacy';
+import PlantDetails from './../pages/PlantDetails';
 
 
 
@@ -58,7 +59,11 @@ element: <MyPlants></MyPlants>,
   path:"/privacy",
   element: <Privacy></Privacy>
 },
-
+ {
+        path: "/plants/:id", 
+        element: <PlantDetails></PlantDetails>,
+        
+      },
 
 
 
