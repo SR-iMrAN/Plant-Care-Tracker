@@ -9,7 +9,7 @@ const Terms = () => {
   useEffect(() => {
     Swal.fire({
       title: '📃 Terms & Conditions',
-      text: 'By using Event Explorer, you agree to our rules, guidelines, and platform behavior expectations.',
+      text: 'By using Plant Care , you agree to our rules, guidelines, and platform behavior expectations.',
       icon: 'info',
       confirmButtonText: 'Return to Home',
       confirmButtonColor: '#3085d6',

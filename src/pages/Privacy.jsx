@@ -24,7 +24,7 @@ const Privacy = () => {
   return (
     <>
       {/* <Helmet>
-        <title>Privacy | Event Explorer</title>
+        <title>Privacy | </title>
       </Helmet> */}
     </>
   );
