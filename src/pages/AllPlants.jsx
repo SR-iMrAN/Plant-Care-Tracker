@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router'; 
 import { MdOutlineVisibility } from 'react-icons/md';
@@ -6,17 +5,33 @@ import { PiPlantThin } from 'react-icons/pi';
 import { FaLeaf, FaTint, FaSeedling, FaRegCalendarCheck } from 'react-icons/fa';
 import { IoIosImages } from 'react-icons/io';
 import { TbCategory2 } from 'react-icons/tb';
-import { format } from 'date-fns'; 
+import { format } from 'date-fns';
 
 const AllPlants = () => {
   const [plants, setPlants] = useState([]);
+  const [loading, setLoading] = useState(true); 
 
   useEffect(() => {
+    setLoading(true);
     fetch('http://localhost:3002/plants')
       .then(res => res.json())
-      .then(data => setPlants(data))
-      .catch(err => console.error('Error fetching plants:', err));
+      .then(data => {
+        setPlants(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Error fetching plants:', err);
+        setLoading(false);
+      });
   }, []);
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 z-50 bg-white dark:bg-base-200 bg-opacity-80 flex items-center justify-center">
+        <span className="loading loading-spinner loading-lg text-success"></span>
+      </div>
+    );
+  }
 
   return (
     <div

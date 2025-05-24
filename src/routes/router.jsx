@@ -8,7 +8,7 @@ import {
 import React from 'react';
 
 import MainLayouts from './../layouts/MainLayouts';
-import errorpage from './../errorpage/errorpage';
+import Errorpage from '../errorpage/Errorpage';
 import Home from './../pages/Home';
 import AllPlants from './../pages/AllPlants';
 import AddPlant from './../pages/AddPlant';
@@ -29,7 +29,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element:<MainLayouts></MainLayouts>,
-    errorElement:<errorpage></errorpage>, 
+    errorElement:<Errorpage></Errorpage>, 
     children: [
       {
         index: true,

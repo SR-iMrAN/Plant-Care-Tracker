@@ -21,7 +21,7 @@ const PlantDetails = () => {
   if (!plant) {
     return (
       <div className="min-h-screen flex items-center justify-center text-gray-500 dark:text-gray-400">
-        Loading plant details...
+        Loading plant details... <span className="loading loading-spinner loading-sm"></span>
       </div>
     );
   }

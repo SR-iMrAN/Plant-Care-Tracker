@@ -1,6 +1,6 @@
 import React from 'react';
 
-const errorpage = () => {
+const Errorpage = () => {
     return (
         <div>
             Ayhay! Something went wrong. Please try again later.
@@ -8,4 +8,4 @@ const errorpage = () => {
     );
 };
 
-export default errorpage;
+export default Errorpage;

@@ -73,7 +73,7 @@ const Home = () => {
         </Swiper>
       </section>
 
-      <section className="my-10">
+      <section className="my-10 text-base-content">
         <div className="flex items-center justify-center gap-2 text-green-800 mb-6">
           <GiPlantSeed className="text-2xl" />
           <h2 className="text-2xl font-bold">New Arrivals</h2>
@@ -92,16 +92,16 @@ const Home = () => {
         >
           {plants.map((plant) => (
             <SwiperSlide key={plant.id}>
-              <div className="border rounded-xl p-4 bg-white shadow-md h-full flex flex-col">
+              <div className="border rounded-xl p-4 bg-white  text-base-content shadow-md h-full flex flex-col">
                 <img
                   src={plant.imageUrl}
                   alt={plant.name}
                   className="w-full h-48 object-cover rounded"
                 />
-                <h3 className="text-lg font-bold mt-2">{plant.plantName}</h3>
-                <p className="text-sm text-gray-600">{plant.category}</p>
+                <h3 className="text-lg text-black font-bold mt-2">{plant.plantName}</h3>
+                <p className="text-sm text-black  ">{plant.category}</p>
                 <Link to={`/plants/${plant._id}`}>
-                  <button className="btn btn-sm btn-outline btn-success flex items-center gap-1 mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                  <button className="btn btn-sm  btn-outline btn-success flex items-center gap-1 mt-4 px-4 py-2 bg-green-600 text-base-content rounded hover:bg-green-700">
                     <MdOutlineVisibility className="text-lg" /> View Details
                   </button>
                 </Link>
