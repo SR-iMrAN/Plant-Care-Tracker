@@ -1,8 +1,10 @@
-// src/pages/PlantDetails.jsx
+
+
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FaLeaf, FaTint, FaListAlt, FaRegCalendarCheck } from 'react-icons/fa';
-import { MdOutlineDescription } from "react-icons/md";
+import { MdOutlineDescription } from 'react-icons/md';
+import { format } from 'date-fns'; 
 
 const PlantDetails = () => {
   const { id } = useParams();
@@ -42,18 +44,39 @@ const PlantDetails = () => {
             alt={plant.plantName}
             className="w-48 h-48 object-cover rounded shadow mb-4"
           />
-          <ul className="text-lg text-base-content  space-y-2">
-            <li><FaListAlt className="inline mr-2 text-green-600" /> <strong>Category:</strong> {plant.category}</li>
-            <li><FaTint className="inline mr-2 text-blue-500" /> <strong>Watering Frequency:</strong> {plant.wateringFrequency}</li>
-            <li><FaRegCalendarCheck className="inline mr-2 text-emerald-500" /> <strong>Care Level:</strong> {plant.careLevel}</li>
-            <li><FaRegCalendarCheck className="inline mr-2 text-purple-500" /> <strong>Last Watered:</strong> {plant.lastWateredDate}</li>
-            <li><FaRegCalendarCheck className="inline mr-2 text-pink-500" /> <strong>Next Watering:</strong> {plant.nextWateringDate}</li>
-            <li><FaLeaf className="inline mr-2 text-lime-600" /> <strong>Health Status:</strong> {plant.healthStatus}</li>
-          <li className="text-center">
-  <MdOutlineDescription className="inline mr-2 text-lime-600" />
-  <strong>Description:</strong> <br />
-  <span className="block mt-1">{plant.description}</span>
-</li>
+          <ul className="text-lg text-base-content space-y-2">
+            <li>
+              <FaListAlt className="inline mr-2 text-green-600" />
+              <strong>Category:</strong> {plant.category}
+            </li>
+            <li>
+              <FaTint className="inline mr-2 text-blue-500" />
+              <strong>Watering Frequency:</strong> {plant.wateringFrequency}
+            </li>
+            <li>
+              <FaRegCalendarCheck className="inline mr-2 text-emerald-500" />
+              <strong>Care Level:</strong> {plant.careLevel}
+            </li>
+            <li>
+              <FaRegCalendarCheck className="inline mr-2 text-purple-500" />
+              <strong>Last Watered:</strong>{' '}
+              {plant.lastWateredDate ? format(new Date(plant.lastWateredDate), 'MMMM d, yyyy') : 'N/A'}
+            </li>
+            <li>
+              <FaRegCalendarCheck className="inline mr-2 text-pink-500" />
+              <strong>Next Watering:</strong>{' '}
+              {plant.nextWateringDate ? format(new Date(plant.nextWateringDate), 'MMMM d, yyyy') : 'N/A'}
+            </li>
+            <li>
+              <FaLeaf className="inline mr-2 text-lime-600" />
+              <strong>Health Status:</strong> {plant.healthStatus}
+            </li>
+            <li className="text-center">
+              <MdOutlineDescription className="inline mr-2 text-lime-600" />
+              <strong>Description:</strong>
+              <br />
+              <span className="block mt-1">{plant.description}</span>
+            </li>
           </ul>
         </div>
 
