@@ -28,7 +28,7 @@ const Home = () => {
   const [plants, setPlants] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3002/plants")
+    fetch("http://localhost:3007/plants")
       .then((res) => res.json())
       .then((data) => setPlants(data.slice(0, 6)));
   }, []);
@@ -96,7 +96,7 @@ const Home = () => {
                 <img
                   src={plant.imageUrl}
                   alt={plant.name}
-                  className="w-full h-48 object-cover rounded"
+                  className="w-full h-48 object-fill rounded"
                 />
                 <h3 className="text-lg text-black font-bold mt-2">{plant.plantName}</h3>
                 <p className="text-sm text-black  ">{plant.category}</p>

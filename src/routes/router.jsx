@@ -88,7 +88,7 @@ element: <PrivateRoute> <MyPlants></MyPlants> </PrivateRoute>
 },
  {
         path: "/plants/:id", 
-        element: <PlantDetails></PlantDetails>,
+        element:<PrivateRoute><PlantDetails></PlantDetails></PrivateRoute>  ,
         
       },
 
