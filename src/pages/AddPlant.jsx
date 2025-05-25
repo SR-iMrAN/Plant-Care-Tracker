@@ -1,20 +1,26 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { PiTreeThin } from "react-icons/pi";
 
+import { AuthContext } from '../provider/AuthProvider'; 
+
 const AddPlant = () => {
+  const { user } = useContext(AuthContext); 
+
   const handleAddPlant = (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
     const newPlant = Object.fromEntries(formData.entries());
 
-    // Debug output
+   
+    newPlant.userEmail = user?.email || 'unknown';
+    newPlant.userName = user?.displayName || 'Anonymous';
+
     console.log(newPlant);
 
-    // Send to backend
-    fetch('http://localhost:3002/plants', {
+    fetch('http://localhost:3005/plants', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -23,19 +29,17 @@ const AddPlant = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        // console.log(data);
         toast.success('Plant added successfully!');
         form.reset();
       })
       .catch((err) => {
-        // console.error(err);
         toast.error('Something went wrong!');
       });
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10">
-      <div className="relative w-full max-w-5xl rounded-xl shadow-lg   overflow-hidden">
+      <div className="relative w-full max-w-5xl rounded-xl shadow-lg overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center blur-2xl opacity-10"
           style={{
@@ -107,16 +111,28 @@ const AddPlant = () => {
               <input type="text" name="healthStatus" className="input input-bordered w-full" />
             </div>
 
-            <div>
+           
+<div>
               <label className="block mb-1 font-semibold">User Email</label>
-              <input type="email" name="userEmail" className="input input-bordered w-full" />
+              <input
+                type="email"
+                name="userEmail"
+                className="input input-bordered w-full"
+                value={user?.email || ''}
+                readOnly
+              />
             </div>
 
             <div>
               <label className="block mb-1 font-semibold">User Name</label>
-              <input type="text" name="userName" className="input input-bordered w-full" />
+              <input
+                type="text"
+                name="userName"
+                className="input input-bordered w-full"
+                value={user?.displayName || ''}
+                readOnly
+              />
             </div>
-
             <div className="md:col-span-2 flex justify-center mt-4">
               <button type="submit" className="bg-[#BEA07D] hover:bg-[#a88b6a] text-white px-6 py-2 rounded transition">
                 Add Plant

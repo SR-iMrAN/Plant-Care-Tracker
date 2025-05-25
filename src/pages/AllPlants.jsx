@@ -1,19 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router'; 
+import { Link } from 'react-router-dom';
 import { MdOutlineVisibility } from 'react-icons/md';
 import { PiPlantThin } from 'react-icons/pi';
 import { FaLeaf, FaTint, FaSeedling, FaRegCalendarCheck } from 'react-icons/fa';
 import { IoIosImages } from 'react-icons/io';
 import { TbCategory2 } from 'react-icons/tb';
 import { format } from 'date-fns';
+import { GiPlantWatering } from "react-icons/gi";
+
 
 const AllPlants = () => {
   const [plants, setPlants] = useState([]);
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
+  const [sortBy, setSortBy] = useState('');
 
   useEffect(() => {
     setLoading(true);
-    fetch('http://localhost:3002/plants')
+    fetch('http://localhost:3007/plants')
       .then(res => res.json())
       .then(data => {
         setPlants(data);
@@ -25,6 +28,16 @@ const AllPlants = () => {
       });
   }, []);
 
+  const sortedPlants = [...plants].sort((a, b) => {
+    if (sortBy === 'nextWateringDate') {
+      return new Date(a.nextWateringDate || 0) - new Date(b.nextWateringDate || 0);
+    } else if (sortBy === 'careLevel') {
+      const order = { Low: 1, Medium: 2, High: 3 };
+      return (order[a.careLevel] || 0) - (order[b.careLevel] || 0);
+    }
+    return 0;
+  });
+
   if (loading) {
     return (
       <div className="fixed inset-0 z-50 bg-white dark:bg-base-200 bg-opacity-80 flex items-center justify-center">
@@ -35,16 +48,27 @@ const AllPlants = () => {
 
   return (
     <div
-      className="min-h-screen px-4 py-10 bg-fixed text-base-content bg-center bg-no-repeat bg-cover"
-      style={{
-        backgroundImage: `url('https://i.ibb.co/XfrrLCh5/Flux-Dev-Minimalist-pencil-sketch-of-a-garden-with-trees-plant-2.jpg')`,
-      }}
+      className="min-h-screen px-4 py-10 bg-fixed text-base-content "
+      
     >
-      <div className="bg-white dark:bg-base-200 bg-opacity-80 dark:bg-opacity-90 shadow-xl rounded-xl p-6 backdrop-blur-lg">
-        <h2 className="text-3xl font-bold text-center mb-8 text-green-700 dark:text-green-300 flex items-center justify-center gap-2">
+      <div className=" dark:bg-base-200 bg-opacity-80 dark:bg-opacity-90 shadow-xl rounded-xl p-6 backdrop-blur-lg">
+        <h2 className="text-3xl font-bold text-center mb-6 text-green-700 dark:text-green-300 flex items-center justify-center gap-2">
           <PiPlantThin className="text-4xl" />
           All Plants <FaSeedling className="text-xl" />
         </h2>
+
+        {/* Sort Dropdown */}
+        <div className="flex justify-end mb-4">
+          <select
+            className="select select-sm select-bordered select-secondary w-full max-w-xs"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+          >
+            <option value="">Sort by</option>
+            <option value="nextWateringDate">Next Watering Date</option>
+            <option value="careLevel">Care Level</option>
+          </select>
+        </div>
 
         {/* Table layout for md and up */}
         <div className="hidden md:block overflow-x-auto">
@@ -54,14 +78,14 @@ const AllPlants = () => {
                 <th><IoIosImages className="inline mr-1" /> Image</th>
                 <th><FaLeaf className="inline mr-1" /> Name</th>
                 <th><TbCategory2 className="inline mr-1" /> Category</th>
-                <th><FaTint className="inline mr-1" /> Watering</th>
+                <th><GiPlantWatering className="inline mr-1" /> Watering</th>
                 <th><FaRegCalendarCheck className="inline mr-1" /> Last Watered</th>
                 <th><FaRegCalendarCheck className="inline mr-1" /> Next Watering</th>
                 <th><MdOutlineVisibility className="inline mr-1" /> Action</th>
               </tr>
             </thead>
             <tbody>
-              {plants.map((plant) => (
+              {sortedPlants.map((plant) => (
                 <tr
                   key={plant._id}
                   className="hover:bg-base-100 dark:hover:bg-base-300 transition"
@@ -97,7 +121,7 @@ const AllPlants = () => {
 
         {/* Card layout for small devices */}
         <div className="md:hidden grid grid-cols-1 gap-4 mt-6">
-          {plants.map((plant) => (
+          {sortedPlants.map((plant) => (
             <div
               key={plant._id}
               className="bg-white dark:bg-base-100 rounded-lg shadow-md p-4 flex flex-col sm:flex-row gap-4"

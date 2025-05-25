@@ -9,6 +9,7 @@ import {
   FaPhone,
   FaMapMarkerAlt
 } from 'react-icons/fa';
+import { GiZigzagLeaf } from 'react-icons/gi';
 
 const Footer = () => {
   const navClass = (isActive) =>
@@ -22,15 +23,12 @@ const Footer = () => {
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left items-start">
           {/* Logo */}
-          <div className="flex flex-col ml-14 items-center md:items-start gap-2 text-green-700">
-            <div className="flex items-center gap-2 text-xl font-bold">
-              <FaLeaf className="text-green-600" />
-              <span className="italic tracking-wide">
-                Plant <span className="font-black text-green-900">Care</span>
-              </span>
-            </div>
-            <p className="text-sm text-gray-700">Nurture Nature with PlantCare Tracker</p>
-          </div>
+          <div className="flex items-center gap-2 ml-10">
+  <img src="https://i.ibb.co/Mx3DbJ1p/logo.png" alt="Plant NewGron Logo" className="h-14 " />
+  <span className="italic font-extrabold text-2xl tracking-wide">
+            <span className='text-green-500' >Plant</span> <span className="font-black text-green-800">Care</span>
+          </span>
+</div>
 
           {/* Navigation */}
           <div className="flex flex-col items-center gap-2">

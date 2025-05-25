@@ -4,7 +4,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
 import { Link } from "react-router-dom";
-
+import { TbTrees } from "react-icons/tb";
 import {
   FaLeaf,
   FaTint,
@@ -74,7 +74,7 @@ const Home = () => {
       </section>
 
       <section className="my-10 text-base-content">
-        <div className="flex items-center justify-center gap-2 text-green-800 mb-6">
+        <div className="flex items-center justify-center gap-2 text-green-500 mb-6">
           <GiPlantSeed className="text-2xl" />
           <h2 className="text-2xl font-bold">New Arrivals</h2>
         </div>
