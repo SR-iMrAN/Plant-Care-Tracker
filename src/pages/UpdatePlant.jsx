@@ -28,7 +28,7 @@ const UpdatePlant = () => {
   const [successMsg, setSuccessMsg] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:3007/plants/${id}`)
+    fetch(`https://plant-care-tracker-server-opal.vercel.app/plants/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setPlant(data);
@@ -72,7 +72,7 @@ const UpdatePlant = () => {
     if (!result.isConfirmed) return;
 
     try {
-      const res = await fetch(`http://localhost:3007/plants/${id}`, {
+      const res = await fetch(`https://plant-care-tracker-server-opal.vercel.app/plants/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

@@ -28,7 +28,7 @@ const MyPlants = () => {
     if (!user?.email) return;
 
     setLoading(true);
-    fetch(`http://localhost:3007/plants?email=${user.email}`)
+    fetch(`https://plant-care-tracker-server-opal.vercel.app/plants?email=${user.email}`)
       .then((res) => res.json())
       .then((data) => {
         setPlants(data);
@@ -54,7 +54,7 @@ const MyPlants = () => {
 
     if (result.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:3007/plants/${plantId}`, {
+        const res = await fetch(`https://plant-care-tracker-server-opal.vercel.app/plants/${plantId}`, {
           method: "DELETE",
         });
 

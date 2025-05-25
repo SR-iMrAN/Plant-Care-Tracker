@@ -28,7 +28,7 @@ const Home = () => {
   const [plants, setPlants] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3007/plants")
+    fetch("https://plant-care-tracker-server-opal.vercel.app/plants")
       .then((res) => res.json())
       .then((data) => setPlants(data.slice(0, 6)));
   }, []);

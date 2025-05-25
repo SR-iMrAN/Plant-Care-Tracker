@@ -16,7 +16,7 @@ const AllPlants = () => {
 
   useEffect(() => {
     setLoading(true);
-    fetch('http://localhost:3007/plants')
+    fetch('https://plant-care-tracker-server-opal.vercel.app/plants')
       .then(res => res.json())
       .then(data => {
         setPlants(data);

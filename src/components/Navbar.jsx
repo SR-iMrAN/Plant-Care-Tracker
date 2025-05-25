@@ -1,14 +1,15 @@
 import { NavLink } from 'react-router-dom';
 import { useState, useContext } from 'react';
 import { FaLeaf, FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
-import { GiZigzagLeaf } from 'react-icons/gi';
+import { GiZigzagLeaf,GiExitDoor  } from 'react-icons/gi';
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
 import { AuthContext } from '../provider/AuthProvider';
 import { getAuth, signOut } from 'firebase/auth';
 import { GiEvilTree } from "react-icons/gi";
-
-
+import { GrLogin } from "react-icons/gr";
+import { FaIdCard } from "react-icons/fa";
+import { ImExit } from "react-icons/im";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -85,15 +86,15 @@ const Navbar = () => {
               </div>
               <button
                 onClick={handleLogout}
-                className="text-sm font-semibold text-red-600 hover:text-red-800"
-              >
-                Logout
+                className="text-sm btn btn-dash btn-error font-semibold "
+              > 
+               <span><ImExit /></span>  Logout
               </button>
             </div>
           ) : (
             <div className="hidden md:flex items-center gap-4">
-              <NavLink to="/auth/login" className="text-sm text-black font-semibold hover:text-green-800">Login</NavLink>
-              <NavLink to="/auth/register" className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
+              <NavLink to="/auth/login" className="text-sm  btn btn-dash btn-primary font-semibold ">  <span><GiExitDoor /></span>Login</NavLink>
+              <NavLink to="/auth/register" className="text-sm  btn btn-dash btn-success font-semibold "><span><FaIdCard /></span> Register</NavLink>
             </div>
           )}
 
@@ -117,7 +118,7 @@ const Navbar = () => {
           ) : (
             <button
               onClick={handleLogout}
-              className="text-sm font-semibold text-red-600 hover:text-red-800"
+              className="text-sm font-semibold  text-red-600 hover:text-red-800"
             >
               Logout
             </button>

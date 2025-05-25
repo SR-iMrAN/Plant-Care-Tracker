@@ -12,7 +12,7 @@ const PlantDetails = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:3007/plants/${id}`)
+    fetch(`https://plant-care-tracker-server-opal.vercel.app/plants/${id}`)
       .then((res) => res.json())
       .then((data) => setPlant(data))
       .catch((err) => console.error('Error fetching plant:', err));
