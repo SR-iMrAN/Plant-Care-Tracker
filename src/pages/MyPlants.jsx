@@ -8,7 +8,7 @@ import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import { GiTreehouse  } from "react-icons/gi";
 import { LuTrees } from "react-icons/lu";
-
+import { MdOutlineCancel } from "react-icons/md";
 
 
 
@@ -78,15 +78,21 @@ const MyPlants = () => {
   };
 
   if (loading) return <div className="text-center text-lg py-10">Loading plants... <span class="loading loading-infinity loading-md"></span></div>;
-  if (!plants.length) return <div className="text-center text-lg py-10">You have no plants added yet.
-  <LuTrees />
-  </div>;
+  if (!plants.length) return <div className="text-center text-lg py-10">
+  You have no plants added yet.
+  <div className="relative inline-block mt-4">
+    <LuTrees className="text-green-600 text-5xl" />
+    <MdOutlineCancel className="absolute -bottom-4 -right-1  text-red-600 text-4xl" />
+  </div>
+</div>;
 
   return (
     <div className="p-4 max-w-7xl mx-auto text-base-content">
       <h1 className="text-4xl font-bold mb-8 flex items-center text-center justify-center gap-2 text-green-700">
         <GiTreehouse />My Plants
       </h1>
+
+
 
       <div className="overflow-x-auto text-base-content">
         <table className="min-w-full  border text-base-content border-gray-300 rounded-lg shadow-md">
