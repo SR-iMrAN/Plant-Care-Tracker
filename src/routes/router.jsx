@@ -59,7 +59,7 @@ const router = createBrowserRouter([
   },
       {
 path: "/all-plants",
-element: <PrivateRoute> <AllPlants></AllPlants> </PrivateRoute> 
+element:  <AllPlants></AllPlants>  
 
 
       },

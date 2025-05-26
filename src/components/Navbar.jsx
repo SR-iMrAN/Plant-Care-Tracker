@@ -37,12 +37,10 @@ const Navbar = () => {
     <>
       <NavLink to="/" className={({ isActive }) => navClass(isActive)}>Home</NavLink>
       <NavLink to="/all-plants" className={({ isActive }) => navClass(isActive)}>All Plants</NavLink>
-      {user && (
-        <>
+    
           <NavLink to="/add-plants" className={({ isActive }) => navClass(isActive)}>Add Plant</NavLink>
           <NavLink to="/my-plants" className={({ isActive }) => navClass(isActive)}>My Plants</NavLink>
-        </>
-      )}
+       
     </>
   );
 
