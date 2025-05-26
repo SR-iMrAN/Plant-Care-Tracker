@@ -7,7 +7,7 @@ import { IoIosImages } from 'react-icons/io';
 import { TbCategory2 } from 'react-icons/tb';
 import { format } from 'date-fns';
 import { GiPlantWatering } from "react-icons/gi";
-
+import { SiLevelsdotfyi } from "react-icons/si";
 
 const AllPlants = () => {
   const [plants, setPlants] = useState([]);
@@ -31,10 +31,13 @@ const AllPlants = () => {
   const sortedPlants = [...plants].sort((a, b) => {
     if (sortBy === 'nextWateringDate') {
       return new Date(a.nextWateringDate || 0) - new Date(b.nextWateringDate || 0);
-    } else if (sortBy === 'careLevel') {
-      const order = { Low: 1, Medium: 2, High: 3 };
-      return (order[a.careLevel] || 0) - (order[b.careLevel] || 0);
-    }
+   } else if (sortBy === 'careLevel') {
+  const order = { easy: 1, moderate: 2, difficult: 3 };
+  const levelA = a.careLevel?.trim().toLowerCase() || '';
+  const levelB = b.careLevel?.trim().toLowerCase() || '';
+  return (order[levelA] || 0) - (order[levelB] || 0);
+}
+
     return 0;
   });
 
@@ -47,11 +50,8 @@ const AllPlants = () => {
   }
 
   return (
-    <div
-      className="min-h-screen px-4 py-10 bg-fixed text-base-content "
-      
-    >
-      <div className=" dark:bg-base-200 bg-opacity-80 dark:bg-opacity-90 shadow-xl rounded-xl p-6 backdrop-blur-lg">
+    <div className="min-h-screen px-4 py-10 bg-fixed text-base-content">
+      <div className="dark:bg-base-200 bg-opacity-80 dark:bg-opacity-90 shadow-xl rounded-xl p-6 backdrop-blur-lg">
         <h2 className="text-3xl font-bold text-center mb-6 text-green-700 dark:text-green-300 flex items-center justify-center gap-2">
           <PiPlantThin className="text-4xl" />
           All Plants <FaSeedling className="text-xl" />
@@ -78,6 +78,7 @@ const AllPlants = () => {
                 <th><IoIosImages className="inline mr-1" /> Image</th>
                 <th><FaLeaf className="inline mr-1" /> Name</th>
                 <th><TbCategory2 className="inline mr-1" /> Category</th>
+                <th><SiLevelsdotfyi  className="inline mr-1" /> Care Level</th>
                 <th><GiPlantWatering className="inline mr-1" /> Watering</th>
                 <th><FaRegCalendarCheck className="inline mr-1" /> Last Watered</th>
                 <th><FaRegCalendarCheck className="inline mr-1" /> Next Watering</th>
@@ -99,6 +100,7 @@ const AllPlants = () => {
                   </td>
                   <td className="py-2 font-medium">{plant.plantName}</td>
                   <td className="py-2">{plant.category}</td>
+                  <td className="py-2">{plant.careLevel || 'Unknown'}</td>
                   <td className="py-2">{plant.wateringFrequency}</td>
                   <td className="py-2">
                     {plant.lastWateredDate ? format(new Date(plant.lastWateredDate), 'MMM d, yyyy') : 'N/A'}
@@ -136,7 +138,10 @@ const AllPlants = () => {
                   <FaLeaf /> {plant.plantName}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300">
-                  <FaSeedling className="inline mr-1" /> {plant.category}
+                  <TbCategory2 className="inline mr-1" /> {plant.category}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <SiLevelsdotfyi className="inline mr-1 text-yellow-500" /> Care Level: {plant.careLevel || 'Unknown'}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-300">
                   <FaTint className="inline mr-1" /> {plant.wateringFrequency}

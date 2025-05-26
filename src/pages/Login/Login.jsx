@@ -40,7 +40,7 @@ const Login = () => {
             if (result.isConfirmed) {
               navigate("/", { replace: true });
             }
-            // If 'Stay Here', do nothing
+            
           });
         } else {
           Swal.fire({
