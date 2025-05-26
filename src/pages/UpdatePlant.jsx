@@ -5,7 +5,7 @@ import withReactContent from "sweetalert2-react-content";
 import Lottie from "lottie-react";
 import { format } from "date-fns";
 import successAnim from "../assets/success.json"; 
-
+import { GrUpdate } from "react-icons/gr";
 const MySwal = withReactContent(Swal);
 
 const UpdatePlant = () => {
@@ -98,12 +98,18 @@ const UpdatePlant = () => {
     }
   };
 
-  if (loading) return <div className="text-center mt-10">Loading plant data...</div>;
+  if (loading) return <div className="text-center mt-10">Loading plant data... <span class="loading loading-bars loading-sm"></span> </div>;
   if (error) return <div className="text-red-600 text-center mt-10">{error}</div>;
 
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10">
-      <h2 className="text-3xl font-bold text-green-700 mb-6 text-center">Update Plant</h2>
+    <div className="max-w-2xl mx-auto p-6 bg-emerald-400 backdrop-blur-xl shadow-lg rounded-lg mt-10">
+<div className="flex items-center justify-center text-center mb-6">
+  <div className="text-3xl text-yellow-400 mr-2">
+    <GrUpdate />
+  </div>
+  <h2 className="text-3xl font-bold text-yellow-400">Update Plant</h2>
+</div>
+
 
       {successMsg && (
         <div className="mb-4 text-center">
@@ -114,7 +120,7 @@ const UpdatePlant = () => {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="block font-medium mb-1">Plant Name</label>
+          <label className="block  font-medium mb-1">Plant Name</label>
           <input
             type="text"
             name="plantName"
@@ -218,12 +224,12 @@ const UpdatePlant = () => {
           />
         </div>
 
-        <button type="submit" className="btn btn-success w-full mt-4">
+        <button type="submit" className="btn btn-warning w-full mt-4">
           Update Plant
         </button>
         <button
         type="button" 
-        className="btn btn-info w-full mt-4"
+        className="btn btn-secondary w-full mt-4"
         onClick={() => navigate("/my-plants")} 
       >
         Back to My-plants
