@@ -1,12 +1,72 @@
-# React + Vite
+# 🌿 Plant Care Tracker – A Plant Management Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live URL:**  
+Firebase: [https://plant-care-tracker-46c5b.web.app/](https://plant-care-tracker-46c5b.web.app/)
 
-Currently, two official plugins are available:
+## Project Purpose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Plant Care Tracker is a responsive and user-friendly full-stack web application designed to help users track and manage care tasks for their indoor and outdoor plants. The app allows users to log watering schedules, care levels, and plant health, with personalized dashboards and private route protections.
 
-## Expanding the ESLint configuration
+## Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Firebase Authentication with Email/Password and Google
+- Protected Routes for Add Plant, My Plants, and View Details
+- Add, Edit, View, and Delete plant records with validation
+- SweetAlert2 & React Toastify for success/error feedback
+- Sorting functionality (Next Watering Date / Care Level)
+- Light/Dark mode toggle for better UX
+- Meaningful and visually rich 404 page
+- Fully responsive design for all devices
+- Loading spinners during data fetching
+- Unique UI themed around Mango Plants 🌱
+- Firebase JWT token used to preserve login on reload
+- Tooltip and animations with Lottie and React Tooltip
+
+## Pages and Routes
+
+- Home (Slider, New Plants, Extra Sections)
+- Login and Register with validation and password strength
+- All Plants (View All + Sorting + Detail View)
+- Add Plant (Private Route with Form)
+- My Plants (Private: Update/Delete/Manage)
+- View Details Page (Private)
+- Update Plant Page (Pre-filled Form)
+- 404 Not Found Page with creative design
+
+## NPM Packages Used
+
+- `react`
+- `react-router-dom`
+- `firebase`
+- `tailwindcss`
+- `axios`
+- `sweetalert2`
+- `react-toastify`
+- `date-fns`
+- `react-tooltip`
+- `lottie-react`
+- `classnames`
+- `daisyui`
+
+## Hosting & Deployment
+
+The client is deployed on Firebase at:  
+[https://plant-care-tracker-46c5b.web.app/](https://plant-care-tracker-46c5b.web.app/)
+
+## Notes
+
+- All sensitive credentials are stored securely in `.env` and not pushed to GitHub.
+- No Lorem Ipsum — all text and alerts are meaningful.
+- Unique visual theming and consistent UI/UX maintained throughout.
+- Persistent login using `onAuthStateChanged` and JWT storage.
+
+---
+
+/***
+ *     _    _____              _         __                     ___            _ 
+ *    | |  /__   \   /\  /\   /_\     /\ \ \   /\ /\   /\_/\   /___\  /\ /\   | |
+ *    | |    / /\/  / /_/ /  //_\\   /  \/ /  / //_/   \_ _/  //  // / / \ \  | |
+ *    | |   / /    / __  /  /  _  \ / /\  /  / __ \     / \  / \_//  \ \_/ /  | |
+ *    | |   \/     \/ /_/   \_/ \_/ \_\ \/   \/  \/     \_/  \___/    \___/   | |
+ *    |_|                                                                     |_|
+ */
