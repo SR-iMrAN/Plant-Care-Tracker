@@ -32,7 +32,7 @@ const Register = () => {
   };
 
   const saveUserToDB = (name, email, photoURL) => {
-    fetch('http://localhost:3005/users', {
+    fetch('https://plant-care-tracker-server-opal.vercel.app/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -48,6 +48,23 @@ const Register = () => {
         console.log('User saved to MongoDB:', data);
       })
       .catch(err => console.error('Error saving user to DB:', err));
+  };
+
+  const showSuccessAlert = (name) => {
+    setTimeout(() => {
+      Swal.fire({
+        icon: 'success',
+        title: 'Registration Successful',
+        text: `Welcome, ${name}!`,
+        showDenyButton: true,
+        confirmButtonText: 'Go Home',
+        denyButtonText: 'Stay Here',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          navigate('/', { replace: true });
+        }
+      });
+    }, 100); 
   };
 
   const handleSubmit = (e) => {
@@ -71,27 +88,16 @@ const Register = () => {
           .then(() => {
             setUser({ ...user, displayName: name, photoURL });
 
-            // ✅ Save to MongoDB
             saveUserToDB(name, email, photoURL);
-
-            Swal.fire({
-              icon: 'success',
-              title: 'Registration Successful',
-              text: `Welcome, ${name}!`,
-              showDenyButton: true,
-              confirmButtonText: 'Go Home',
-              denyButtonText: 'Stay Here',
-            }).then((result) => {
-              if (result.isConfirmed) {
-                navigate('/', { replace: true });
-              }
-            });
+            showSuccessAlert(name);
 
             setFormData({ name: '', email: '', photoURL: '', password: '' });
           })
           .catch((error) => {
             console.error('Profile update failed:', error);
             setUser(user);
+            saveUserToDB(name, email, photoURL);
+            showSuccessAlert(name);
           });
       })
       .catch((error) => {
@@ -108,18 +114,18 @@ const Register = () => {
         const user = result.user;
         setUser(user);
 
-        // ✅ Save Google user to MongoDB
         saveUserToDB(user.displayName, user.email, user.photoURL);
 
-        Swal.fire({
-          icon: 'success',
-          title: 'Google Sign-Up Successful',
-          text: `Welcome, ${user.displayName || 'User'}!`,
-          timer: 1500,
-          showConfirmButton: false,
-        });
-
-        navigate(from, { replace: true });
+        setTimeout(() => {
+          Swal.fire({
+            icon: 'success',
+            title: 'Google Sign-Up Successful',
+            text: `Welcome, ${user.displayName || 'User'}!`,
+            timer: 1500,
+            showConfirmButton: false,
+          });
+          navigate(from, { replace: true });
+        }, 100);
       })
       .catch((error) => {
         toast.error(
