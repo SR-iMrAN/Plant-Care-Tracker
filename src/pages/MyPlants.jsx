@@ -179,7 +179,7 @@ const MyPlants = () => {
         {plants.map((plant) => (
           <div
             key={plant._id}
-            className="border border-green-300 p-4 rounded shadow-md bg-green-50"
+            className="border border-green-300 p-4 rounded shadow-md "
           >
             <div className="flex gap-4 items-center mb-4">
               <img
@@ -188,8 +188,8 @@ const MyPlants = () => {
                 className="w-20 h-20 object-cover rounded"
               />
               <div>
-                <h2 className="text-xl font-semibold text-green-800">{plant.plantName}</h2>
-                <p className="text-sm text-gray-600">{plant.category}</p>
+                <h2 className="text-xl font-semibold text-green-400">{plant.plantName}</h2>
+                <p className="text-sm text-base-content">{plant.category}</p>
               </div>
             </div>
             <p><strong>Care Level:</strong> {plant.careLevel}</p>
@@ -200,13 +200,13 @@ const MyPlants = () => {
             <p className="mt-2"><strong>Description:</strong><br />{plant.description}</p>
             <div className="flex gap-2 mt-4">
               <button
-                className="flex items-center gap-1 px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
+                className="flex items-center gap-1 px-3 py-1 bg-blue-600 rounded hover:bg-blue-700 text-sm"
                 onClick={() => navigate(`/plants/update/${plant._id}`)}
               >
                 <MdEdit /> Edit
               </button>
               <button
-                className="flex items-center gap-1 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
+                className="flex items-center gap-1 px-3 py-1 bg-red-600 rounded hover:bg-red-700 text-sm"
                 onClick={() => handleDelete(plant._id)}
               >
                 <MdDelete /> Delete
