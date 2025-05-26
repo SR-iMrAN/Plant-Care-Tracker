@@ -73,7 +73,7 @@ const Navbar = () => {
 
           {/* Auth Controls */}
           {user ? (
-            <div className="flex items-center gap-2">
+            <div className="lg:flex hidden items-center gap-2">
               <div className="relative group">
                 <img
                   src={user.photoURL || 'https://i.ibb.co/zNZG7Qp/default.png'}
@@ -88,7 +88,7 @@ const Navbar = () => {
                 onClick={handleLogout}
                 className="text-sm btn btn-dash btn-error font-semibold "
               > 
-               <span><ImExit /></span>  Logout
+               <span className='text-black text-2xl' ><ImExit /></span>  Logout
               </button>
             </div>
           ) : (
@@ -117,11 +117,11 @@ const Navbar = () => {
             </div>
           ) : (
             <button
-              onClick={handleLogout}
-              className="text-sm font-semibold  text-red-600 hover:text-red-800"
-            >
-              Logout
-            </button>
+                onClick={handleLogout}
+                className="text-sm btn btn-dash btn-error font-semibold "
+              > 
+               <span className='text-black text-2xl' ><ImExit /></span>  Logout
+              </button>
           )}
         </div>
       )}

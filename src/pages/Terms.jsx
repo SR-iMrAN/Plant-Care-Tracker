@@ -23,9 +23,7 @@ const Terms = () => {
 
   return (
     <>
-     {/* <Helmet>
-  <title>Terms | Event Explorer</title>
-</Helmet> */}
+   
     </>
   );
 };
