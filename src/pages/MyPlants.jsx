@@ -97,7 +97,7 @@ const MyPlants = () => {
       </div>
       <div className="mt-6">
         <button
-          onClick={() => navigate("/add-plant")}
+          onClick={() => navigate("/add-plants")}
           className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
         >
           Add Your First Plant

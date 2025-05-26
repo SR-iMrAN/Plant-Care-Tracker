@@ -111,7 +111,7 @@ const Navbar = () => {
           {!user ? (
             <div className="flex items-center gap-2">
               <NavLink to="/auth/login" className="text-sm text-black font-semibold hover:text-green-800">Login</NavLink>
-              <NavLink to="/auth/register" className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
+              <NavLink to="/auth/register" state={{ fromNavbar: true }} className="text-sm text-black font-semibold hover:text-green-800">Register</NavLink>
             </div>
           ) : (
             <button

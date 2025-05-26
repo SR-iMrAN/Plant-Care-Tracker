@@ -20,7 +20,7 @@ const AddPlant = () => {
 
     console.log(newPlant);
 
-    fetch('http://localhost:3005/plants', {
+    fetch('https://plant-care-tracker-server-opal.vercel.app/plants', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
