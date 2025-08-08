@@ -39,10 +39,7 @@ Plant Care Tracker is a responsive and user-friendly full-stack web application 
 
 ---
 
-## 🖼️ Screenshot
 
-![Plant Care Tracker Screenshot](./screenshot.png)  
-*(Add your screenshot image named `screenshot.png` in the repo root or public folder)*
 
 ---
 
