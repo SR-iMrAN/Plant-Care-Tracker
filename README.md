@@ -1,66 +1,100 @@
-# 🌿 Plant Care Tracker – A Plant Management Web App
-
-**Live URL:**  
-Firebase: [https://plant-care-tracker-46c5b.web.app/](https://plant-care-tracker-46c5b.web.app/)
-
-## Project Purpose
+# 🌿 Plant Care Tracker – Plant Management Web App
 
 Plant Care Tracker is a responsive and user-friendly full-stack web application designed to help users track and manage care tasks for their indoor and outdoor plants. The app allows users to log watering schedules, care levels, and plant health, with personalized dashboards and private route protections.
 
-## Key Features
-
-- Firebase Authentication with Email/Password and Google
-- Protected Routes for Add Plant, My Plants, and View Details
-- Add, Edit, View, and Delete plant records with validation
-- SweetAlert2 & React Toastify for success/error feedback
-- Sorting functionality (Next Watering Date / Care Level)
-- Light/Dark mode toggle for better UX
-- Meaningful and visually rich 404 page
-- Fully responsive design for all devices
-- Loading spinners during data fetching
-- Unique UI themed around Mango Plants 🌱
-- Firebase JWT token used to preserve login on reload
-- Tooltip and animations with Lottie and React Tooltip
-
-## Pages and Routes
-
-- Home (Slider, New Plants, Extra Sections)
-- Login and Register with validation and password strength
-- All Plants (View All + Sorting + Detail View)
-- Add Plant (Private Route with Form)
-- My Plants (Private: Update/Delete/Manage)
-- View Details Page (Private)
-- Update Plant Page (Pre-filled Form)
-- 404 Not Found Page with creative design
-
-## NPM Packages Used
-
-- `react`
-- `react-router-dom`
-- `firebase`
-- `tailwindcss`
-- `axios`
-- `sweetalert2`
-- `react-toastify`
-- `date-fns`
-- `react-tooltip`
-- `lottie-react`
-- `classnames`
-- `daisyui`
-
-## Hosting & Deployment
-
-The client is deployed on Firebase at:  
-[https://plant-care-tracker-46c5b.web.app/](https://plant-care-tracker-46c5b.web.app/)
-
-## Notes
-
-- All sensitive credentials are stored securely in `.env` and not pushed to GitHub.
-- No Lorem Ipsum — all text and alerts are meaningful.
-- Unique visual theming and consistent UI/UX maintained throughout.
-- Persistent login using `onAuthStateChanged` and JWT storage.
+🌐 Live Site: [https://plant-care-tracker-46c5b.web.app/](https://plant-care-tracker-46c5b.web.app/)
 
 ---
+
+## 🚀 Key Features
+
+- 🔐 Firebase Authentication (Email/Password + Google Sign-in)  
+- 🔒 Protected Routes for Add Plant, My Plants, and View Details  
+- 🌱 Add, Edit, View, and Delete plant records with validation  
+- ✅ SweetAlert2 & React Toastify for success/error feedback  
+- 📅 Sorting by Next Watering Date and Care Level  
+- 🌗 Light/Dark mode toggle for better UX  
+- 🎨 Meaningful and visually rich 404 Not Found page  
+- 📱 Fully responsive design for all devices  
+- ⏳ Loading spinners during data fetching  
+- 🥭 Unique Mango Plant-themed UI  
+- 🔐 Persistent login with Firebase JWT tokens  
+- 💬 Tooltips and animations via Lottie and React Tooltip  
+
+---
+
+## 🧰 Technologies Used
+
+- React  
+- React Router DOM  
+- Firebase (Authentication, Hosting)  
+- Tailwind CSS + DaisyUI  
+- Axios  
+- SweetAlert2  
+- React Toastify  
+- date-fns  
+- React Tooltip  
+- Lottie React  
+- classnames  
+
+---
+
+## 🖼️ Screenshot
+
+![Plant Care Tracker Screenshot](./screenshot.png)  
+*(Add your screenshot image named `screenshot.png` in the repo root or public folder)*
+
+---
+
+## 📦 Dependencies
+
+- react  
+- react-dom  
+- react-router-dom  
+- firebase  
+- tailwindcss  
+- axios  
+- sweetalert2  
+- react-toastify  
+- date-fns  
+- react-tooltip  
+- lottie-react  
+- classnames  
+- daisyui  
+
+---
+
+## 🛠️ How to Run Locally
+
+1. **Clone the repository:**
+
+```bash
+git clone https://github.com/SR-iMrAN/Plant-Care-Tracker.git
+Navigate into the project folder:
+
+
+cd plant-care-tracker
+Install dependencies:
+
+
+npm install
+Create a .env file with your Firebase config and other environment variables.
+(Example variables you might need:)
+
+
+REACT_APP_FIREBASE_API_KEY=yourapikey
+REACT_APP_FIREBASE_AUTH_DOMAIN=yourauthdomain
+REACT_APP_FIREBASE_PROJECT_ID=yourprojectid
+REACT_APP_FIREBASE_STORAGE_BUCKET=yourstoragebucket
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID=yourmessagingsenderid
+REACT_APP_FIREBASE_APP_ID=yourappid
+Start the development server:
+
+npm run dev
+Open your browser and visit:
+
+
+http://localhost:3000
 
 /***
  *     _    _____              _         __                     ___            _ 
